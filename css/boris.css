@@ -1,0 +1,89 @@
+/* The way from the 2024 page to the new one. Everything else on this page is as it was. */
+#boris {
+    position: fixed;
+    z-index: 10;
+    left: 50%;
+    bottom: 0;
+    width: 280px;
+    margin-left: -140px;
+    height: 175px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: 16px/1.3 'Roboto-Regular', sans-serif;
+    cursor: pointer;
+    overflow: visible;
+    animation: peek .7s 1.2s cubic-bezier(.3, 1.4, .5, 1) backwards;
+}
+
+#boris img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: auto;
+    transition: transform .25s;
+}
+
+#boris:hover img,
+#boris:focus-visible img {
+    transform: translateY(-26px);
+}
+
+#boris span {
+    position: absolute;
+    left: calc(100% + 4px);
+    top: 62px;
+    width: max-content;
+    padding: 11px 18px;
+    border-radius: 99px;
+    background: #fbbc05;
+    color: #14213f;
+}
+
+#boris:focus-visible {
+    outline: none;
+}
+
+#boris:focus-visible span {
+    outline: 3px solid #1d4fb8;
+    outline-offset: 2px;
+}
+
+.paw {
+    position: fixed;
+    z-index: 9;
+    bottom: -50px;
+    width: 104px;
+}
+
+@keyframes peek {
+    from { transform: translateY(100%); }
+}
+
+@media (max-width: 760px) {
+    #boris {
+        left: 16px;
+        width: 180px;
+        margin: 0;
+        height: 106px;
+    }
+
+    #boris span {
+        top: 38px;
+    }
+
+    .paw {
+        width: 76px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #boris {
+        animation: none;
+    }
+
+    #boris img {
+        transition: none;
+    }
+}

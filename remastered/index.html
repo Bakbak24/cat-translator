@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Cat Translator</title>
+    <meta name="description" content="Meow into your microphone. Boris will tell you what you said.">
+    <meta name="theme-color" content="#3f7df0">
+    <link rel="preload" href="fonts/abril-fatface.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="modulepreload" href="vendor/three.js">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <h1><img src="images/logo.png" width="640" height="86" alt="Cat Translator"></h1>
+        <a href="../">2024 version</a>
+    </header>
+
+    <p id="aside" aria-live="polite"></p>
+
+    <main id="translator" data-from="cat">
+        <section class="side" id="from">
+            <div class="row">
+                <h2 id="from-label">Cat</h2>
+                <button id="swap" type="button">Swap languages</button>
+            </div>
+            <textarea id="input" aria-labelledby="from-label" maxlength="280" rows="2" spellcheck="false" placeholder="Type a meow, or say one"></textarea>
+            <div class="row tools">
+                <button id="mic" type="button"><i aria-hidden="true"></i><span>Meow now</span></button>
+                <canvas id="trace" width="400" height="80" aria-hidden="true"></canvas>
+            </div>
+        </section>
+        <section class="side" id="to">
+            <div class="row" id="langs" role="group" aria-label="Translate to"></div>
+            <output id="output" for="input"></output>
+            <div class="row tools">
+                <p id="because"></p>
+                <button id="speak" type="button" hidden>Say it</button>
+            </div>
+        </section>
+    </main>
+
+    <canvas id="stage" aria-hidden="true"></canvas>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

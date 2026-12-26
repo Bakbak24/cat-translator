@@ -1,0 +1,361 @@
+@font-face {
+    font-family: 'Roboto';
+    src: url(../fonts/Roboto-Regular.ttf);
+}
+
+@font-face {
+    font-family: 'Abril Fatface';
+    src: url(../fonts/abril-fatface.woff2) format('woff2');
+}
+
+:root {
+    --blue: #3f7df0;
+    --blue-deep: #1d4fb8;
+    --ink: #14213f;
+    --quiet: #56617c;
+    --yellow: #fbbc05;
+    --red: #ea4335;
+    --paper: #fff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 620px;
+    overflow-x: hidden;
+    background: var(--blue);
+    color: var(--ink);
+    font: 16px/1.45 'Roboto', sans-serif;
+}
+
+/* The cat is drawn over the page, so his paws and tail can hang on it */
+#stage {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+header {
+    position: absolute;
+    inset: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+}
+
+h1 {
+    margin: 0;
+    padding: 11px 15px;
+    background: var(--paper);
+    border-radius: 6px;
+    line-height: 0;
+}
+
+h1 img {
+    width: 148px;
+    height: auto;
+}
+
+header a {
+    color: #fff;
+    padding: 10px 4px;
+    text-underline-offset: 4px;
+}
+
+#aside {
+    position: absolute;
+    z-index: 3;
+    top: 21vh;
+    left: calc(50% + min(24vh, 25vw));
+    width: min(11em, 50vw - min(24vh, 25vw) - 16px);
+    margin: 0;
+    color: #fff;
+    font: 25px/1.15 'Abril Fatface', serif;
+}
+
+#aside button {
+    display: block;
+    margin-top: 12px;
+}
+
+#translator {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: min(960px, 100% - 40px);
+    margin: 0 auto max(24px, 4vh);
+    background: var(--paper);
+    border-radius: 4px 4px 14px 14px;
+    box-shadow: 0 14px 0 var(--blue-deep);
+}
+
+.side {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    height: 262px;
+    padding: 46px 26px 20px;
+}
+
+#to {
+    background: #eef3fd;
+    border-radius: 0 4px 14px 0;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#from .row:first-child {
+    justify-content: space-between;
+}
+
+h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: normal;
+    color: var(--blue-deep);
+}
+
+.tools {
+    margin-top: auto;
+    min-height: 46px;
+    gap: 14px;
+}
+
+textarea {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    resize: none;
+    background: none;
+    color: var(--ink);
+    font: 30px/1.2 'Roboto', sans-serif;
+}
+
+textarea:focus {
+    outline: none;
+}
+
+textarea::placeholder {
+    color: #6b7690;
+}
+
+.side:focus-within textarea {
+    caret-color: var(--red);
+}
+
+output {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    font: 29px/1.14 'Abril Fatface', serif;
+    text-wrap: balance;
+}
+
+output.long {
+    font-size: 23px;
+}
+
+output span {
+    opacity: 0;
+}
+
+output span.said {
+    opacity: 1;
+}
+
+#because {
+    margin: 0;
+    font-size: 14px;
+    color: var(--quiet);
+    flex: 1;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 12px;
+    background: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: rgba(29, 79, 184, .1);
+}
+
+:focus-visible {
+    outline: 3px solid var(--blue-deep);
+    outline-offset: 2px;
+}
+
+header a:focus-visible,
+#aside button:focus-visible {
+    outline-color: #fff;
+}
+
+#swap {
+    color: var(--blue-deep);
+    margin-right: -12px;
+}
+
+#langs {
+    margin-left: -12px;
+}
+
+#langs button[aria-pressed=true] {
+    color: var(--blue-deep);
+    box-shadow: inset 0 -3px 0 var(--blue);
+    border-radius: 8px 8px 0 0;
+}
+
+#mic,
+#speak,
+#aside button {
+    flex: none;
+    background: var(--yellow);
+    color: var(--ink);
+    border-radius: 99px;
+    padding: 11px 20px;
+    font: 16px/1.45 'Roboto', sans-serif;
+}
+
+#mic:hover,
+#speak:hover,
+#aside button:hover {
+    background: #ffcf40;
+}
+
+#mic i {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 9px;
+    border-radius: 50%;
+    background: var(--red);
+}
+
+#mic.on {
+    background: var(--red);
+    color: #fff;
+}
+
+#mic.on i {
+    background: #fff;
+    border-radius: 2px;
+}
+
+#trace {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 40px;
+}
+
+[data-from=human] #mic,
+[data-from=human] #trace {
+    display: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 760px) {
+    body {
+        min-height: 640px;
+    }
+
+    header {
+        padding: 12px;
+    }
+
+    #translator {
+        grid-template-columns: 1fr;
+        width: calc(100% - 24px);
+        margin-bottom: 24px;
+    }
+
+    .side {
+        height: 206px;
+        padding: 36px 18px 12px;
+        gap: 8px;
+    }
+
+    #to {
+        height: 196px;
+        padding: 10px 18px 14px;
+        border-radius: 0 0 14px 14px;
+    }
+
+    textarea {
+        font-size: 24px;
+    }
+
+    output {
+        font-size: 23px;
+    }
+
+    output.long {
+        font-size: 19px;
+    }
+
+    #because {
+        font-size: 13px;
+    }
+
+    #aside {
+        top: 68px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 4px 12px;
+        font-size: 17px;
+    }
+
+    #aside button {
+        margin: 0;
+        padding: 5px 14px;
+    }
+}
+
+/* You arrive by cat: the old page has just been dragged off */
+.arriving #translator {
+    animation: drop .5s .1s cubic-bezier(.3, 1.5, .6, 1) backwards;
+}
+
+@keyframes drop {
+    from { transform: translateY(110%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .arriving #translator {
+        animation: none;
+    }
+}
